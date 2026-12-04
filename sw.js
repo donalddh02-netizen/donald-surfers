@@ -1,4 +1,4 @@
-const CACHE = 'donald-surfers-v1';
+const CACHE = 'donald-surfers-v2';
 const ASSETS = [
   './', './index.html', './three.module.min.js?v=1', './manifest.webmanifest',
   './icon-192.png', './icon-512.png', './icon-180.png', './icon-maskable-512.png'
