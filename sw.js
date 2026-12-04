@@ -1,7 +1,8 @@
-const CACHE = 'donald-surfers-v5';
+const CACHE = 'donald-surfers-v6';
 const ASSETS = [
-  './', './index.html', './three.module.min.js?v=1', './manifest.webmanifest',
-  './icon-192.png', './icon-512.png', './icon-180.png', './icon-maskable-512.png'
+  './', './index.html', './manifest.webmanifest',
+  './icon-192.png', './icon-512.png', './icon-180.png',
+  './icon-maskable-512.png', './icon.svg'
 ];
 
 self.addEventListener('install', e => {
@@ -22,7 +23,6 @@ self.addEventListener('fetch', e => {
   const req = e.request;
   if (req.method !== 'GET') return;
 
-  // Pages : réseau d'abord, cache en secours (évite de servir une vieille version)
   if (req.mode === 'navigate') {
     e.respondWith(
       fetch(req)
@@ -37,17 +37,13 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // Ressources : cache d'abord, puis réseau
+  if (new URL(req.url).origin !== location.origin) return;
+
   e.respondWith(
-    caches.match(req, { ignoreSearch: true }).then(hit => {
-      if (hit) return hit;
-      return fetch(req).then(res => {
-        if (res && res.status === 200 && res.type === 'basic') {
-          const copy = res.clone();
-          caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
-        }
-        return res;
-      });
-    })
+    caches.match(req, { ignoreSearch: true }).then(r => r || fetch(req).then(res => {
+      const copy = res.clone();
+      caches.open(CACHE).then(c => c.put(req, copy)).catch(() => {});
+      return res;
+    }))
   );
 });
