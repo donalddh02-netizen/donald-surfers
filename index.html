@@ -188,9 +188,9 @@ window.addEventListener('error',function(e){var d=document.getElementById('err')
  window.drawPlayer=function(){
   var lx=W/2+(lane-1)*(W*0.155), base=H*0.94;
   var jump=py>0?-py*H*0.15:0;
-  var hpos=H*0.30, img=IMG.runner, asp=328/920, bob=0;
-  if(roll>0){img=IMG.slide;asp=560/574;hpos=H*0.19;}
-  else if(py>0){img=IMG.jump;asp=560/602;hpos=H*0.27;}
+  var hpos=H*0.38, img=IMG.runner, asp=328/920, bob=0;
+  if(roll>0){img=IMG.slide;asp=560/574;hpos=H*0.24;}
+  else if(py>0){img=IMG.jump;asp=560/602;hpos=H*0.34;}
   else{bob=Math.sin(frame*0.35)*H*0.004;if(Math.floor(frame/7)%2===1){img=IMG.run2;}}
   var w=hpos*asp;
   ctx.save();
@@ -208,9 +208,9 @@ window.addEventListener('error',function(e){var d=document.getElementById('err')
  window.drawPlayer=function(){
   var lx=W/2+(lane-1)*(W*0.275), base=H*0.94;
   var jump=py>0?-py*H*0.15:0;
-  var hpos=H*0.30, img=IMG.runner, asp=328/920, bob=0;
-  if(roll>0){img=IMG.slide;asp=560/574;hpos=H*0.19;}
-  else if(py>0){img=IMG.jump;asp=560/602;hpos=H*0.27;}
+  var hpos=H*0.38, img=IMG.runner, asp=328/920, bob=0;
+  if(roll>0){img=IMG.slide;asp=560/574;hpos=H*0.24;}
+  else if(py>0){img=IMG.jump;asp=560/602;hpos=H*0.34;}
   else{bob=Math.sin(frame*0.35)*H*0.004;if(Math.floor(frame/7)%2===1){img=IMG.run2;}}
   var w=hpos*asp;
   ctx.save();
