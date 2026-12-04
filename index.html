@@ -221,4 +221,21 @@ window.addEventListener('error',function(e){var d=document.getElementById('err')
  };
 })();
 </script>
+<script>
+(function(){
+ var s=0,el=document.getElementById('c');
+ if(!el)return;
+ function tick(){
+  var tgt=0;
+  try{tgt=(lane-1);}catch(e){}
+  s+=(tgt-s)*0.12;
+  var z=1.9,shift=-s*(W*0.275)*z;
+  var max=W*(z-1)/2*0.98;
+  if(shift>max)shift=max; if(shift<-max)shift=-max;
+  el.style.transform='translateX('+shift.toFixed(1)+'px) scale('+z+')';
+  requestAnimationFrame(tick);
+ }
+ tick();
+})();
+</script>
 </body></html>
