@@ -44,9 +44,10 @@ canvas{display:block}
 
 <div class="panel" id="menu">
   <div class="logo">DONALD<br>SURFERS</div>
-  <div class="sub">Vice City · 1986</div>
+  <div class="sub">Vice City · 2026</div>
   <button class="btn" id="play">Jouer</button>
   <div class="best">Meilleur score : <b id="best">0</b></div>
+  <div class="best" id="dsmsg" style="color:#ffd166;min-height:18px;font-weight:600"></div>
   <div class="tip">Balayez à gauche ou à droite pour changer de couloir,<br>vers le haut pour sauter, vers le bas pour glisser.<br>Au clavier : flèches ou ZQSD.</div>
 </div>
 
@@ -60,11 +61,18 @@ canvas{display:block}
   <button class="btn" id="again">Rejouer</button>
 </div>
 
-<script type="importmap">
-{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js"}}
+<script>
+window.__dsBoot=false;
+setTimeout(function(){
+  if(window.__dsBoot) return;
+  var b=document.getElementById('play'), m=document.getElementById('dsmsg');
+  if(m) m.textContent='Le jeu n a pas pu se charger. Touchez le bouton pour reessayer.';
+  if(b){ b.textContent='Reessayer'; b.onclick=function(){ location.reload(); }; }
+},7000);
 </script>
 <script type="module">
-import * as THREE from 'three';
+import * as THREE from './three.module.min.js?v=1';
+window.__dsBoot=true;
 
 const LANES=[-2.3,0,2.3];
 const rand=(a,b)=>a+Math.random()*(b-a);
