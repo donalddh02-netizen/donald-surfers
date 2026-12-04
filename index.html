@@ -25,11 +25,11 @@ h1{font-size:46px;line-height:1}h1 span{color:#fde047}
 #touch button{width:62px;height:62px;border-radius:50%;border:0;background:#fffc;font-size:24px;font-weight:900}
 </style></head><body>
 <canvas id="c"></canvas>
-<div id="hud"><div class="p">\u2b50 <span id="s">0</span></div><div class="p">\ud83e\ude99 <span id="co">0</span></div><div class="p"><span id="dist">0</span>m</div></div>
-<button id="inst" onclick="installApp()">\u2913 Installer</button>
-<div id="menu"><div style="font-size:70px">\ud83c\udfc3\u200d\u2642\ufe0f</div><h1>DONALD<br><span>SURFERS</span></h1><p>Vice City \u2013 2026</p><button class="btn" onclick="start()">\u25b6 JOUER</button><p style="font-size:13px;margin-top:12px">Swipe \u25c0 \u25b6 \u25b2 sauter \u25bc rouler</p></div>
-<div id="over"><h1>GAME OVER</h1><p id="fin"></p><button class="btn" onclick="start()">\ud83d\udd04 REJOUER</button></div>
-<div id="touch"><button onclick="mv(-1)">\u25c0</button><button onclick="jp()">\u25b2</button><button onclick="rl()">\u25bc</button><button onclick="mv(1)">\u25b6</button></div>
+<div id="hud"><div class="p">⭐ <span id="s">0</span></div><div class="p">🪙 <span id="co">0</span></div><div class="p"><span id="dist">0</span>m</div></div>
+<button id="inst" onclick="installApp()">⤓ Installer</button>
+<div id="menu"><div style="font-size:70px">🏃‍♂️</div><h1>DONALD<br><span>SURFERS</span></h1><p>Vice City – 2026</p><button class="btn" onclick="start()">▶ JOUER</button><p style="font-size:13px;margin-top:12px">Swipe ◀ ▶ ▲ sauter ▼ rouler</p></div>
+<div id="over"><h1>GAME OVER</h1><p id="fin"></p><button class="btn" onclick="start()">🔄 REJOUER</button></div>
+<div id="touch"><button onclick="mv(-1)">◀</button><button onclick="jp()">▲</button><button onclick="rl()">▼</button><button onclick="mv(1)">▶</button></div>
 <script>
 const cv=document.getElementById('c'),ctx=cv.getContext('2d');
 let W,H,run=false,lane=1,y=0,vy=0,roll=0,score=0,coins=0,dist=0,speed=6,objs=[],t=0,frame=0;
@@ -84,11 +84,11 @@ function loop(){
    }
    if(o.type=='haut'){
     ctx.fillStyle='#f59e0b';ctx.fillRect(px-w/2,py-h,w,26*s+8);
-    ctx.fillStyle='#000';ctx.font=`bold ${14*s+6}px Arial`;ctx.fillText('\u25bc ROULE',px-w/2+4,py-h+18*s+6);
+    ctx.fillStyle='#000';ctx.font='bold '+(14*s+6)+'px Arial';ctx.fillText('▼ ROULE',px-w/2+4,py-h+18*s+6);
    }
    if(o.z<0.28&&o.z>0.16&&o.lane==lane){
     let dead=false;if(o.type=='train')dead=true;if(o.type=='bar'&&y>-8)dead=true;if(o.type=='haut'&&roll==0)dead=true;
-    if(dead){run=false;document.getElementById('fin').innerText=`Score ${Math.floor(score)} - Pi\u00e8ces ${coins} - ${Math.floor(dist)}m`;document.getElementById('over').style.display='flex';}
+    if(dead){run=false;document.getElementById('fin').innerText='Score '+Math.floor(score)+' - Pièces '+coins+' - '+Math.floor(dist)+'m';document.getElementById('over').style.display='flex';}
    }
   }
  }
@@ -118,6 +118,7 @@ addEventListener('touchend',e=>{let dx=e.changedTouches[0].clientX-sx,dy=e.chang
 addEventListener('keydown',e=>{if(e.key=='ArrowLeft')mv(-1);if(e.key=='ArrowRight')mv(1);if(e.key=='ArrowUp'||e.key==' ')jp();if(e.key=='ArrowDown')rl()});
 let dp=null;
 addEventListener('beforeinstallprompt',e=>{e.preventDefault();dp=e});
-function installApp(){if(dp){dp.prompt();dp=null;return}alert("iPhone : Partager \u2192 Sur l'\u00e9cran d'accueil. Android : menu \u22ee \u2192 Installer l'application.")}
+function installApp(){if(dp){dp.prompt();dp=null;return}alert("iPhone : Partager → Sur l'écran d'accueil. Android : menu ⋮ → Installer l'application.")}
 if('serviceWorker' in navigator){addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))}
+if(new URLSearchParams(location.search).has('play')){setTimeout(start,300)}
 </script></body></html>
