@@ -4,6 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#1a0533">
+<meta name="description" content="Runner sans fin dans les rues de Vice City.">
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./icon-192.png">
+<link rel="apple-touch-icon" href="./icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Donald Surfers">
 <title>Donald Surfers</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
@@ -26,6 +34,8 @@ canvas{display:block}
 .btn{margin-top:26px;padding:16px 44px;border:0;border-radius:999px;font-size:19px;font-weight:800;
   color:#1a0533;background:linear-gradient(180deg,#ffe27a,#ffb703);box-shadow:0 10px 30px rgba(255,183,3,.45);cursor:pointer}
 .btn:active{transform:scale(.97)}
+.btn.ghost{margin-top:12px;padding:12px 30px;font-size:15px;background:transparent;color:#ffd166;
+  border:2px solid rgba(255,209,102,.55);box-shadow:none}
 .best{margin-top:18px;font-size:13px;opacity:.7}
 .tip{margin-top:22px;font-size:13px;line-height:1.7;opacity:.8;max-width:320px}
 .over .logo{font-size:clamp(28px,8vw,44px)}
@@ -46,6 +56,8 @@ canvas{display:block}
   <div class="logo">DONALD<br>SURFERS</div>
   <div class="sub">Vice City · 2026</div>
   <button class="btn" id="play">Jouer</button>
+  <button class="btn ghost hidden" id="install">Installer l'application</button>
+  <div class="best hidden" id="iosHint">Sur iPhone : bouton Partager, puis « Sur l'écran d'accueil ».</div>
   <div class="best">Meilleur score : <b id="best">0</b></div>
   <div class="best" id="dsmsg" style="color:#ffd166;min-height:18px;font-weight:600"></div>
   <div class="tip">Balayez à gauche ou à droite pour changer de couloir,<br>vers le haut pour sauter, vers le bas pour glisser.<br>Au clavier : flèches ou ZQSD.</div>
@@ -69,6 +81,40 @@ setTimeout(function(){
   if(m) m.textContent='Le jeu n a pas pu se charger. Touchez le bouton pour reessayer.';
   if(b){ b.textContent='Reessayer'; b.onclick=function(){ location.reload(); }; }
 },7000);
+
+/* installation et hors-ligne */
+(function(){
+  var deferred=null, btn=document.getElementById('install'), hint=document.getElementById('iosHint');
+  var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+
+  addEventListener('beforeinstallprompt', function(e){
+    e.preventDefault(); deferred=e;
+    if(!standalone && btn) btn.classList.remove('hidden');
+  });
+
+  if(btn) btn.addEventListener('click', function(){
+    if(!deferred) return;
+    deferred.prompt();
+    deferred.userChoice.then(function(){ deferred=null; btn.classList.add('hidden'); });
+  });
+
+  var isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream;
+  if(isIOS && !standalone && hint) hint.classList.remove('hidden');
+
+  if('serviceWorker' in navigator){
+    addEventListener('load', function(){
+      navigator.serviceWorker.register('./sw.js').then(function(reg){
+        reg.addEventListener('updatefound', function(){
+          var nw = reg.installing;
+          if(!nw) return;
+          nw.addEventListener('statechange', function(){
+            if(nw.state === 'installed' && navigator.serviceWorker.controller) location.reload();
+          });
+        });
+      }).catch(function(){});
+    });
+  }
+})();
 </script>
 <script type="module">
 import * as THREE from './three.module.min.js?v=1';
