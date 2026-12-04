@@ -11,7 +11,7 @@
 <link rel="apple-touch-icon" href="icon-180.png">
 <link rel="icon" href="icon.svg">
 <meta name="monetag" content="d92a271a2e93b6202fc301d43c95c81c">
-<script src="https://quge5.com/88/tag.min.js" data-zone="320280" async data-cfasync="false"></script>
+
 <style>
 *{margin:0;padding:0;box-sizing:border-box;-webkit-tap-highlight-color:transparent;font-family:"Trebuchet MS",Arial,sans-serif}
 html,body{height:100%;overflow:hidden;background:#05070f}
@@ -83,7 +83,7 @@ function proj(t,l){const s=Math.pow(Math.max(0,1-t),1.8);return {x:W/2+(l-1)*(W*
 function spawn(){
  const r=Math.random();
  if(r<0.52){const k=r<0.28?'train':(r<0.42?'barrier':'low');objs.push({k,l:Math.floor(Math.random()*3),t:1});}
- else{const l=Math.floor(Math.random()*3);for(let i=0;i<4;i++)objs.push({k:'coin',l,t:1+i*0.06});}
+ else{const l=Math.random()<0.6?Math.round(lane):Math.floor(Math.random()*3);for(let i=0;i<5;i++)objs.push({k:'coin',l,t:1+i*0.05});}
 }
 function drawBG(){
  const bg=IMG.bg;
@@ -135,7 +135,7 @@ function loop(){
   for(let i=objs.length-1;i>=0;i--){
    const o=objs[i];o.t-=speed*0.0065;
    if(o.t<-0.2){objs.splice(i,1);continue;}
-   if(o.t<0.10&&o.t>-0.06&&o.l===Math.round(lane)){
+   if(o.t<0.15&&o.t>-0.08&&o.l===Math.round(lane)){
     if(o.k==='coin'){objs.splice(i,1);coins++;score+=20;}
     else{
      let hit=true;
