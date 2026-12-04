@@ -240,4 +240,22 @@ window.addEventListener('error',function(e){var d=document.getElementById('err')
 </script>
 <script src="https://5gvci.com/act/files/tag.min.js?z=12418831" data-cfasync="false" async></script>
 <script>(function(s){s.dataset.zone='12418877',s.src='https://n6wxm.com/vignette.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<script>
+(function(){
+ window.dsAd=function(){
+  try{
+   var s=document.createElement('script');
+   s.dataset.zone='12418877';
+   s.src='https://n6wxm.com/vignette.min.js?t='+Date.now();
+   (document.body||document.documentElement).appendChild(s);
+  }catch(e){}
+ };
+ ['pause','start','die'].forEach(function(fn){
+  if(typeof window[fn]==='function'){
+   var orig=window[fn];
+   window[fn]=function(){var r=orig.apply(this,arguments);window.dsAd();return r;};
+  }
+ });
+})();
+</script>
 </body></html>
